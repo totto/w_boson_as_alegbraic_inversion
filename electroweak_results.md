@@ -17,7 +17,7 @@ Formula: m_W/v = [N_c(h+4) - 1] / h^2
 |-----|-----------|------|---------|------|
 | 1   | 15        | 144  | 0.1042  | No known mass |
 | 2   | 31        | 144  | 0.2153  | No known mass |
-| 3   | **47**    | 144  | **0.3262** | **m_W = 80.38 GeV** |
+| 3   | **47**    | 144  | **0.3264** | **m_W = 80.36 GeV** |
 | 4   | 63        | 144  | 0.4375  | No known mass |
 
 Numerator sequence: 15, 31, 47, 63, 79...
@@ -56,7 +56,7 @@ The gauge group is the symmetry group of the three strata plus the substrate.
 | Quantity | Prediction | Measured | Match |
 |----------|-----------|----------|-------|
 | sin^2(theta_W) | 3/13 = 0.23077 | 0.23122 | 0.19% |
-| m_W | 47v/144 = 80.38 GeV | 80.377 GeV | 0.004% |
+| m_W | 47v/144 = 80.36 GeV | 80.377 GeV | 0.017% |
 | m_Z | m_W/cos(theta_W) = 91.63 GeV | 91.188 GeV | 0.48% |
 | m_Z/m_W | sqrt(13/10) = 1.1402 | 1.1346 | 0.49% |
 
