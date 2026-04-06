@@ -1,0 +1,136 @@
+kcp_version: '0.14'
+project: 'Paper 12: The W Boson as Algebraic Inversion'
+description: >
+  The W boson mass arises from algebraic inversion in the Z62 weak stratum of PSL(2,7). Central result: m_W/v = [N_c(h+4)
+  - 1]/h² = 47/144, where N_c=3 (colour charges) and h=12 (E6 Coxeter number). Charge conjugation is interpreted via the Z2-bundle
+  structure of the Weinberg sector. The 26-element geometry of the Z62 sector of PSL(2,7) underlies the decomposition.
+version: '1.0'
+created: '2026-04-06'
+maintainer: Selina Stenberg
+units:
+- id: readme
+  path: README.md
+  intent: >
+    Overview of Paper 12. Entry point for the algebraic inversion framework and the m_W/v = 47/144 result.
+  scope: global
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - W boson
+  - m_W
+  - Weinberg sector
+  - 47/144
+  - charge conjugation
+  - Z2 bundle
+  hints:
+    load_strategy: eager
+    token_estimate: 400
+    priority: critical
+- id: paper12_verification
+  path: paper12_verification.py
+  intent: >
+    Master verification script for all Paper 12 claims. Run to reproduce the 47/144 ratio and associated algebraic inversion
+    results.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - verify
+  - reproduce
+  - check
+  hints:
+    load_strategy: eager
+    priority: critical
+- id: geometry_26
+  path: geometry_26.py
+  intent: >
+    Computes and analyses the geometry of the 26-element structure corresponding to the Z62 weak stratum of PSL(2,7). Core
+    geometric foundation of Paper 12.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - 26 elements
+  - Z62
+  - weak force stratum
+  hints:
+    load_strategy: eager
+    priority: critical
+- id: paper12_tests_v2
+  path: paper12_tests_v2.py
+  intent: >
+    Test suite v2 for Paper 12. Validates intermediate results and edge cases in the algebraic inversion framework.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  hints:
+    load_strategy: lazy
+    priority: supplementary
+- id: electroweak_results
+  path: electroweak_results.md
+  intent: >
+    Markdown summary of electroweak results from Paper 12. Condensed reference for the key numerical outcomes.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - electroweak
+  - results summary
+  hints:
+    load_strategy: lazy
+    token_estimate: 200
+    priority: supplementary
+- id: paper12_insert
+  path: paper12_insert.py
+  intent: Supplementary insert computations for Paper 12.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  hints:
+    load_strategy: lazy
+    priority: reference
+- id: paper12_insert2
+  path: paper12_insert2.py
+  intent: Supplementary insert 2 computations for Paper 12.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  hints:
+    load_strategy: lazy
+    priority: reference
+- id: paper12_insert3
+  path: paper12_insert3.py
+  intent: Supplementary insert 3 computations for Paper 12.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  hints:
+    load_strategy: lazy
+    priority: reference
+relationships:
+- from: paper12_verification
+  to: geometry_26
+  type: depends_on
+- from: paper12_verification
+  to: paper12_insert
+  type: uses
+- from: paper12_verification
+  to: paper12_insert2
+  type: uses
+- from: paper12_verification
+  to: paper12_insert3
+  type: uses
+- from: paper12_tests_v2
+  to: paper12_verification
+  type: validates
+- from: electroweak_results
+  to: paper12_verification
+  type: summarizes
